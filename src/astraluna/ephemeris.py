@@ -8,12 +8,14 @@ We use the built-in Moshier ephemeris, which needs no data files and is accurate
 about one arcsecond for the planets, far below anything astrologically meaningful.
 """
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 
 import swisseph as swe
 
 _FLAGS = swe.FLG_MOSEPH | swe.FLG_SPEED
+_J2000 = datetime(2000, 1, 1, 12, tzinfo=UTC)
+_J2000_JD = 2451545.0
 
 
 class Planet(Enum):
@@ -60,6 +62,11 @@ def julian_day(moment: datetime) -> float:
     utc = moment.astimezone(UTC)
     hours = utc.hour + utc.minute / 60 + utc.second / 3600 + utc.microsecond / 3.6e9
     return swe.julday(utc.year, utc.month, utc.day, hours)
+
+
+def datetime_from_julian_day(jd_ut: float) -> datetime:
+    """Inverse of `julian_day`, in UTC."""
+    return _J2000 + timedelta(days=jd_ut - _J2000_JD)
 
 
 def planet_position(planet: Planet, jd_ut: float) -> tuple[float, float]:

@@ -15,7 +15,7 @@ Early development (portfolio MVP planned for March 2027).
 - [x] Project setup: uv, ruff, pytest, GitHub Actions
 - [x] Zodiac positions from ecliptic longitude
 - [x] Natal chart: planets, ascendant, Placidus houses (cross-checked against NASA JPL DE421)
-- [ ] Transits with orbs and start, peak and end dates
+- [x] Transits with orbs and start, peak, exact and end dates
 - [ ] Personalised retrogrades and lunations
 - [ ] FastAPI + PostgreSQL, `.ics` feed
 - [ ] LLM interpretations with fact-consistency evals in CI

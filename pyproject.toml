@@ -6,10 +6,17 @@ readme = "README.md"
 requires-python = ">=3.12"
 license = "AGPL-3.0-only"
 authors = [{ name = "Bruna Navalhas" }]
-dependencies = []
+dependencies = [
+    "pysweph>=2.10.3.6",
+]
 
 [dependency-groups]
-dev = ["pytest>=8", "ruff>=0.8"]
+dev = [
+    "pytest>=8",
+    "ruff>=0.8",
+    "skyfield>=1.55",
+    "skyfield-data>=7.0.0",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -27,3 +34,5 @@ select = ["E", "F", "I", "UP", "B"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# We use Skyfield's built-in timescale, so the bundled Earth-orientation file is not needed.
+filterwarnings = ["ignore:The file finals2000A.all has expired:RuntimeWarning"]

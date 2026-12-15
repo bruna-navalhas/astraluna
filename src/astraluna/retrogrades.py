@@ -167,4 +167,12 @@ def houses_crossed(
     Exemplo: um retrógrado que vai de 20° a 5° e cruza a cúspide da casa 3 nos 10°
     dá [3, 2], porque anda para trás: primeiro a casa 3, depois a casa 2.
     """
-    raise NotImplementedError("Exercício: ver as pistas acima")
+    houses = []
+    distance = normalise(from_longitude - to_longitude)
+    step = 0.0
+    while step <= distance:
+        house = house_of(from_longitude - step, cusps)
+        if not houses or houses[-1] != house:
+            houses.append(house)
+        step += 0.1
+    return houses

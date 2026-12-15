@@ -16,7 +16,8 @@ Early development (portfolio MVP planned for March 2027).
 - [x] Zodiac positions from ecliptic longitude
 - [x] Natal chart: planets, ascendant, Placidus houses (cross-checked against NASA JPL DE421)
 - [x] Transits with orbs and start, peak, exact and end dates
-- [ ] Personalised retrogrades (stations: done, written by Bruna) and lunations
+- [x] Retrograde cycles with pre- and post-shadow (stations written by Bruna)
+- [ ] Retrogrades crossing natal houses, and lunations
 - [ ] FastAPI + PostgreSQL, `.ics` feed
 - [ ] LLM interpretations with fact-consistency evals in CI
 - [ ] Deployment on Azure Container Apps

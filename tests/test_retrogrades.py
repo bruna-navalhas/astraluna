@@ -3,8 +3,9 @@
 import math
 from datetime import UTC, datetime, timedelta
 
-from astraluna.ephemeris import Planet, julian_day
-from astraluna.retrogrades import StationKind, find_stations
+from astraluna.ephemeris import Planet, julian_day, planet_position
+from astraluna.retrogrades import StationKind, find_cycles, find_stations
+from astraluna.transits import signed_distance
 
 T0 = datetime(2027, 1, 1, tzinfo=UTC)
 JD0 = julian_day(T0)
@@ -55,3 +56,32 @@ def test_mercury_retrograde_early_2027():
         (StationKind.RETROGRADE, datetime(2027, 2, 9).date()),
         (StationKind.DIRECT, datetime(2027, 3, 3).date()),
     ]
+
+
+# --- Cycles with shadows ---------------------------------------------------------
+
+
+def test_mercury_cycle_early_2027_has_shadows_on_both_sides():
+    (cycle,) = find_cycles(Planet.MERCURY, T0, day(90))
+    assert cycle.shadow_start < cycle.retrograde < cycle.direct < cycle.shadow_end
+    # Mercury's shadows last roughly two weeks each.
+    assert 10 < (cycle.retrograde - cycle.shadow_start).days < 25
+    assert 10 < (cycle.shadow_end - cycle.direct).days < 25
+
+
+def test_shadow_boundaries_sit_on_the_stations_longitudes():
+    (cycle,) = find_cycles(Planet.MERCURY, T0, day(90))
+    start_lon = planet_position(Planet.MERCURY, julian_day(cycle.shadow_start))[0]
+    end_lon = planet_position(Planet.MERCURY, julian_day(cycle.shadow_end))[0]
+    assert abs(signed_distance(start_lon, cycle.direct_longitude, 0)) < 0.01
+    assert abs(signed_distance(end_lon, cycle.retrograde_longitude, 0)) < 0.01
+
+
+def test_retrograde_moves_backwards_through_the_sky():
+    (cycle,) = find_cycles(Planet.MERCURY, T0, day(90))
+    assert signed_distance(cycle.direct_longitude, cycle.retrograde_longitude, 0) < 0
+
+
+def test_a_year_of_mercury_has_three_cycles_and_the_sun_none():
+    assert len(find_cycles(Planet.MERCURY, T0, day(365))) == 3
+    assert find_cycles(Planet.SUN, T0, day(365)) == []

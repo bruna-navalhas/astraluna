@@ -10,7 +10,13 @@ from dataclasses import dataclass
 from datetime import datetime
 from enum import Enum
 
-from astraluna.ephemeris import Planet, planet_position
+from astraluna.ephemeris import (
+    Planet,
+    datetime_from_julian_day,
+    julian_day,
+    planet_position,
+)
+from astraluna.transits import _bisect
 
 
 class StationKind(Enum):
@@ -51,4 +57,18 @@ def find_stations(
 
     transits.py faz algo muito parecido em `find_transits`: lê-o primeiro.
     """
-    raise NotImplementedError("Exercício: ver as pistas acima")
+    jd = julian_day(start)
+    jd_end = julian_day(end)
+    previous = speed(planet, jd)
+    stations = []
+
+    while jd < jd_end:
+        next_jd = min(jd + 0.25, jd_end)
+        current = speed(planet, next_jd)
+        if (previous < 0) != (current < 0):
+            moment = _bisect(lambda x: speed(planet, x), jd, next_jd)
+            kind = StationKind.RETROGRADE if current < 0 else StationKind.DIRECT
+            stations.append(Station(planet, datetime_from_julian_day(moment), kind))
+        jd, previous = next_jd, current
+
+    return stations

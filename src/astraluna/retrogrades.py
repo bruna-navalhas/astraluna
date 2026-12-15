@@ -16,7 +16,9 @@ from astraluna.ephemeris import (
     julian_day,
     planet_position,
 )
+from astraluna.natal import house_of  # noqa: F401  (vais usá-la no exercício)
 from astraluna.transits import _bisect, signed_distance
+from astraluna.zodiac import normalise  # noqa: F401  (vais usá-la no exercício)
 
 
 class StationKind(Enum):
@@ -141,3 +143,28 @@ def _walk(distance, jd: float, step: float) -> float:
             return _bisect(distance, min(jd, nxt), max(jd, nxt))
         jd, previous = nxt, current
     raise RuntimeError("shadow boundary not found")
+
+
+def houses_crossed(
+    from_longitude: float, to_longitude: float, cusps: tuple[float, ...]
+) -> list[int]:
+    """Natal houses a retrograde passes through, in the order it passes them.
+
+    A retrograde goes backwards: it starts at `from_longitude` (the higher one, where
+    the planet turned retrograde) and ends at `to_longitude` (the lower one, where it
+    turned direct). Return each house once, in order of travel.
+
+    EXERCÍCIO (Bruna): implementa esta função. Pistas:
+
+    1. Cria uma lista vazia `houses`.
+    2. Calcula a distância a percorrer: `normalise(from_longitude - to_longitude)`.
+    3. Anda de 0.1° em 0.1° desde 0 até essa distância (um ciclo `while`).
+       Em cada passo, a longitude é `from_longitude - passo`.
+    4. Descobre a casa com `house_of(longitude, cusps)` (está em natal.py).
+    5. Se essa casa ainda não é a última da lista, junta-a (`houses.append(...)`).
+    6. No fim, devolve `houses`.
+
+    Exemplo: um retrógrado que vai de 20° a 5° e cruza a cúspide da casa 3 nos 10°
+    dá [3, 2], porque anda para trás: primeiro a casa 3, depois a casa 2.
+    """
+    raise NotImplementedError("Exercício: ver as pistas acima")

@@ -17,7 +17,8 @@ Early development (portfolio MVP planned for March 2027).
 - [x] Natal chart: planets, ascendant, Placidus houses (cross-checked against NASA JPL DE421)
 - [x] Transits with orbs and start, peak, exact and end dates
 - [x] Retrograde cycles with pre- and post-shadow (stations written by Bruna)
-- [ ] Retrogrades crossing natal houses, and lunations
+- [x] Houses crossed by a retrograde (written by Bruna)
+- [ ] Lunations (new and full moons) with the natal house they activate
 - [ ] FastAPI + PostgreSQL, `.ics` feed
 - [ ] LLM interpretations with fact-consistency evals in CI
 - [ ] Deployment on Azure Container Apps
